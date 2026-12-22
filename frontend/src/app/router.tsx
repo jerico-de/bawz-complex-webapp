@@ -8,6 +8,7 @@ import { PublicLayout } from "@/layouts/PublicLayout"
 import { HomePage } from "@/pages/HomePage"
 import { LoginPage } from "@/pages/LoginPage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
+import { ClassesPage } from "@/features/classes/ClassesPage"
 
 // Turns a nav config into child routes (placeholders until each page is built).
 const portalRoutes = (groups: NavGroup[], base: string) =>
@@ -26,7 +27,7 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       ...publicNav.map((item) => ({
         path: item.to.slice(1),
-        element: <PlaceholderPage title={item.label} />,
+        element: item.to === "/classes" ? <ClassesPage /> : <PlaceholderPage title={item.label} />,
       })),
       { path: "login", element: <LoginPage /> },
       { path: "signup", element: <PlaceholderPage title="Create account" /> },
