@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #0a0a0b;
+  --foreground: #ededef;
+  --card: #121214;
+  --card-foreground: #ededef;
+  --popover: #19191c;
+  --popover-foreground: #ededef;
+
+  /* Public-site buttons are white; purple is the accent */
+  --primary: #ededef;
+  --primary-foreground: #0a0a0b;
+  --secondary: #19191c;
+  --secondary-foreground: #ededef;
+  --muted: #19191c;
+  --muted-foreground: #a8a8b0;
+  --accent: #232327;
+  --accent-foreground: #ededef;
+
+  --destructive: #f2676b;
+  --border: #222226;
+  --input: #313137;
+  --ring: #8b7cff;
+
+  --brand: #8b7cff;
+  --brand-foreground: #0a0a0b;
+  --success: #4ac583;
+  --warning: #e9a23b;
+  --info: #4cc3d1;
+
+  --chart-1: #8b7cff;
+  --chart-2: #4cc3d1;
+  --chart-3: #4ac583;
+  --chart-4: #e9a23b;
+  --chart-5: #f2676b;
+
+  --sidebar: #0a0a0b;
+  --sidebar-foreground: #ededef;
+  --sidebar-primary: #8b7cff;
+  --sidebar-primary-foreground: #0a0a0b;
+  --sidebar-accent: #19191c;
+  --sidebar-accent-foreground: #ededef;
+  --sidebar-border: #222226;
+  --sidebar-ring: #8b7cff;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Inter Variable", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* The BAWZ wordmark: wide, heavy Archivo */
+@utility font-wordmark {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
