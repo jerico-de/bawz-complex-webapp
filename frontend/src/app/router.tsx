@@ -1,0 +1,53 @@
+import { createBrowserRouter } from "react-router-dom"
+import { PlaceholderPage } from "@/components/common/PlaceholderPage"
+import { RequireRole } from "@/features/auth/RequireRole"
+import { AppShell } from "@/layouts/AppShell"
+import { accountNav, adminNav, instructorNav, publicNav } from "@/layouts/nav"
+import type { NavGroup } from "@/layouts/nav"
+import { PublicLayout } from "@/layouts/PublicLayout"
+import { HomePage } from "@/pages/HomePage"
+import { LoginPage } from "@/pages/LoginPage"
+import { NotFoundPage } from "@/pages/NotFoundPage"
+
+// Turns a nav config into child routes (placeholders until each page is built).
+const portalRoutes = (groups: NavGroup[], base: string) =>
+  groups
+    .flatMap((g) => g.items)
+    .map((item) =>
+      item.to === base
+        ? { index: true, element: <PlaceholderPage title={item.label} /> }
+        : { path: item.to.replace(`${base}/`, ""), element: <PlaceholderPage title={item.label} /> },
+    )
+
+export const router = createBrowserRouter([
+  {
+    element: <PublicLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      ...publicNav.map((item) => ({
+        path: item.to.slice(1),
+        element: <PlaceholderPage title={item.label} />,
+      })),
+      { path: "login", element: <LoginPage /> },
+      { path: "signup", element: <PlaceholderPage title="Create account" /> },
+    ],
+  },
+  {
+    path: "/account",
+    element: <RequireRole roles={["customer"]} />,
+    children: [{ element: <AppShell title="My account" groups={accountNav} />, children: portalRoutes(accountNav, "/account") }],
+  },
+  {
+    path: "/instructor",
+    element: <RequireRole roles={["instructor"]} />,
+    children: [
+      { element: <AppShell title="Instructor portal" groups={instructorNav} />, children: portalRoutes(instructorNav, "/instructor") },
+    ],
+  },
+  {
+    path: "/admin",
+    element: <RequireRole roles={["admin"]} />,
+    children: [{ element: <AppShell title="Admin" groups={adminNav} />, children: portalRoutes(adminNav, "/admin") }],
+  },
+  { path: "*", element: <NotFoundPage /> },
+])

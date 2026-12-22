@@ -12,7 +12,6 @@ export default function App() {
 
       <div className="flex flex-wrap gap-3">
         <Button>Book a class</Button>
-        <Button variant="brand">Add to cart</Button>
         <Button variant="outline">Instructors</Button>
         <Button variant="ghost">Cancel</Button>
       </div>
