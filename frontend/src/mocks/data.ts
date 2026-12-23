@@ -2,13 +2,13 @@ import type { ClassSession, Genre, Instructor, Level } from "@/types/domain"
 
 export const instructors: Instructor[] = [
   { id: "i1", name: "Ira Reyes", displayName: "Coach Ira", genres: ["Hip-hop", "Street styles"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i2", name: "Kyle Mendoza", displayName: "Coach Kyle", genres: ["K-pop"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i3", name: "Theresse Lim", displayName: "Coach Theresse", genres: ["Heels"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i4", name: "Iron Cabrera", displayName: "Coach Iron", genres: ["Choreo"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i5", name: "Jerico Villanueva", displayName: "Coach Jerico", genres: ["Hip-hop"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i6", name: "Aennon Dizon", displayName: "Coach Aennon", genres: ["Hip-hop", "Street styles"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i7", name: "Lerna Aquino", displayName: "Coach Lerna", genres: ["K-pop", "Open floor"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i8", name: "PJ Navarro", displayName: "Coach PJ", genres: ["K-pop", "Choreo"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i2", name: "Kyle Sepe", displayName: "Coach Kyle", genres: ["K-pop"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i3", name: "Theresse Isip", displayName: "Coach Theresse", genres: ["Heels"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i4", name: "Iron Sumulong", displayName: "Coach Iron", genres: ["Choreo"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i5", name: "Jerico Crisostomo", displayName: "Coach Jerico", genres: ["Hip-hop"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i6", name: "Aennon Tabungar", displayName: "Coach Aennon", genres: ["Hip-hop", "Street styles"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i7", name: "Lerna Montevirgen", displayName: "Coach Lerna", genres: ["K-pop", "Open floor"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i8", name: "PJ Santos", displayName: "Coach PJ", genres: ["K-pop", "Choreo"], bio: "Placeholder bio.", photoUrl: null },
 ]
 
 type Template = {

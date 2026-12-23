@@ -37,3 +37,39 @@ export type ClassFilters = {
   date?: string
   instructorId?: string
 }
+
+export type BookingStatus =
+  | "pending_payment"
+  | "payment_submitted"
+  | "confirmed"
+  | "cancelled"
+  | "completed"
+  | "no_show"
+  | "expired"
+
+export type Booking = {
+  ref: string
+  sessionId: string
+  className: string
+  date: string
+  startTime: string
+  room: string
+  instructorName: string
+  price: number
+  status: BookingStatus
+  guestName: string
+  guestEmail: string
+  createdAt: string
+  holdExpiresAt: string
+}
+
+export type PaymentMethod = "gcash" | "bank"
+
+export type CheckoutInput = {
+  guest: { fullName: string; email: string; mobile: string }
+  sessionIds: string[]
+  paymentMethod: PaymentMethod
+  hasProof: boolean // the file itself goes to storage (Cloudinary) once the real API exists
+}
+
+export type CheckoutResult = { bookings: Booking[] }

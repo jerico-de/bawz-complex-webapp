@@ -1,4 +1,4 @@
-import { Menu } from "lucide-react"
+import { Menu, ShoppingBag } from "lucide-react"
 import { useState } from "react"
 import { Link, NavLink, Outlet } from "react-router-dom"
 import { Logo } from "@/components/brand/Logo"
@@ -7,6 +7,8 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { roleHome, useAuth } from "@/features/auth/auth-context"
 import { cn } from "@/lib/utils"
 import { publicNav } from "./nav"
+import { useCart } from "@/features/cart/cart-context"
+import { CartSheet } from "@/features/cart/CartSheet"
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn("text-sm transition-colors hover:text-foreground", isActive ? "text-foreground" : "text-muted-foreground")
@@ -14,6 +16,8 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 export function PublicLayout() {
   const { user } = useAuth()
   const [open, setOpen] = useState(false)
+
+  const cart = useCart()  
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -39,6 +43,24 @@ export function PublicLayout() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
+
+            {/* Cart button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative"
+              aria-label={`Cart, ${cart.count} item${cart.count === 1 ? "" : "s"}`}
+              onClick={() => cart.setOpen(true)}
+            >
+              <ShoppingBag />
+              {cart.count > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-brand text-[10px] font-semibold text-brand-foreground">
+                  {cart.count}
+                </span>
+              )}
+            </Button>
+
+            {/* Login / My account */}
             {user ? (
               <Button
                 variant="outline"
@@ -107,6 +129,9 @@ export function PublicLayout() {
           Bawz Complex · Quezon City, Philippines
         </div>
       </footer>
+
+      {/* Cart sidebar */}
+      <CartSheet />
     </div>
   )
 }

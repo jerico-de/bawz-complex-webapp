@@ -1,3 +1,4 @@
+import type { ReactElement } from "react"
 import { createBrowserRouter } from "react-router-dom"
 import { PlaceholderPage } from "@/components/common/PlaceholderPage"
 import { RequireRole } from "@/features/auth/RequireRole"
@@ -6,9 +7,17 @@ import { accountNav, adminNav, instructorNav, publicNav } from "@/layouts/nav"
 import type { NavGroup } from "@/layouts/nav"
 import { PublicLayout } from "@/layouts/PublicLayout"
 import { HomePage } from "@/pages/HomePage"
-import { LoginPage } from "@/pages/LoginPage"
+import { LoginPage } from "@/features/auth/LoginPage"
+import { SignupPage } from "@/features/auth/SignupPage"
+import { TrackPage } from "@/features/bookings/TrackPage"
+import { CheckoutPage } from "@/features/checkout/CheckoutPage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
 import { ClassesPage } from "@/features/classes/ClassesPage"
+
+const publicPages: Record<string, ReactElement> = {
+  "/classes": <ClassesPage />,
+  "/track": <TrackPage />,
+}
 
 // Turns a nav config into child routes (placeholders until each page is built).
 const portalRoutes = (groups: NavGroup[], base: string) =>
@@ -27,10 +36,11 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       ...publicNav.map((item) => ({
         path: item.to.slice(1),
-        element: item.to === "/classes" ? <ClassesPage /> : <PlaceholderPage title={item.label} />,
-      })),
-      { path: "login", element: <LoginPage /> },
-      { path: "signup", element: <PlaceholderPage title="Create account" /> },
+        element: publicPages[item.to] ?? <PlaceholderPage title={item.label} />,
+          })),
+          { path: "checkout", element: <CheckoutPage /> },
+          { path: "login", element: <LoginPage /> },
+          { path: "signup", element: <SignupPage /> },
     ],
   },
   {

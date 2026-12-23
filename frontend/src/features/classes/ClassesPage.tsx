@@ -10,12 +10,30 @@ import { slotLabel } from "@/lib/slots"
 import { GENRES, LEVELS } from "@/types/domain"
 import type { ClassFilters, ClassSession } from "@/types/domain"
 import { useClasses } from "./hooks"
+import { useNavigate } from "react-router-dom"
+import { toast } from "sonner"
+import { useCart } from "@/features/cart/cart-context"
 
 const selectClass =
   "h-9 rounded-lg border border-input bg-transparent px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
 function ClassCard({ session }: { session: ClassSession }) {
   const slots = slotLabel(session.capacity, session.booked)
+  const cart = useCart()
+  const navigate = useNavigate()
+  const inCart = cart.has(session.id)
+  const full = session.booked >= session.capacity
+
+  const item = {
+    sessionId: session.id,
+    name: session.name,
+    date: session.date,
+    startTime: session.startTime,
+    instructorName: session.instructorName,
+    room: session.room,
+    price: session.price,
+  }
+
   return (
     <Card>
       <CardContent className="flex flex-col gap-3 p-5">
@@ -35,9 +53,35 @@ function ClassCard({ session }: { session: ClassSession }) {
           <span className="font-semibold">{formatPeso(session.price)}</span>
           <Badge variant={slots.tone}>{slots.text}</Badge>
         </div>
-        <Button variant="brand" size="sm" disabled={session.booked >= session.capacity}>
-          Add to cart
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            variant={inCart ? "secondary" : "brand"}
+            size="sm"
+            className="flex-1"
+            disabled={full}
+            onClick={() => {
+              if (inCart) {
+                cart.remove(session.id)
+              } else {
+                cart.add(item)
+                toast.success("Added to cart")
+              }
+            }}
+          >
+            {inCart ? "In cart · remove" : "Add to cart"}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={full}
+            onClick={() => {
+              if (!inCart) cart.add(item)
+              navigate("/checkout")
+            }}
+          >
+            Book now
+          </Button>
+        </div>
       </CardContent>
     </Card>
   )
