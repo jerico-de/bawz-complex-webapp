@@ -10,6 +10,8 @@ export type Instructor = {
   displayName: string
   genres: Genre[]
   bio: string
+  achievements: string[]
+  social: { instagram?: string; tiktok?: string; youtube?: string }
   photoUrl: string | null
 }
 

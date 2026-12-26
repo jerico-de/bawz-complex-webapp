@@ -6,17 +6,20 @@ import { AppShell } from "@/layouts/AppShell"
 import { accountNav, adminNav, instructorNav, publicNav } from "@/layouts/nav"
 import type { NavGroup } from "@/layouts/nav"
 import { PublicLayout } from "@/layouts/PublicLayout"
-import { HomePage } from "@/pages/HomePage"
+import { HomePage } from "@/features/home/HomePage"
 import { LoginPage } from "@/features/auth/LoginPage"
 import { SignupPage } from "@/features/auth/SignupPage"
 import { TrackPage } from "@/features/bookings/TrackPage"
 import { CheckoutPage } from "@/features/checkout/CheckoutPage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
 import { ClassesPage } from "@/features/classes/ClassesPage"
+import { InstructorProfilePage } from "@/features/instructors/InstructorProfilePage"
+import { InstructorsPage } from "@/features/instructors/InstructorsPage"
 
 const publicPages: Record<string, ReactElement> = {
   "/classes": <ClassesPage />,
   "/track": <TrackPage />,
+  "/instructors": <InstructorsPage />,
 }
 
 // Turns a nav config into child routes (placeholders until each page is built).
@@ -41,6 +44,7 @@ export const router = createBrowserRouter([
           { path: "checkout", element: <CheckoutPage /> },
           { path: "login", element: <LoginPage /> },
           { path: "signup", element: <SignupPage /> },
+          { path: "instructors/:id", element: <InstructorProfilePage /> },
     ],
   },
   {

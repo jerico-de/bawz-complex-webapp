@@ -1,14 +1,18 @@
 import type { ClassSession, Genre, Instructor, Level } from "@/types/domain"
 
+const placeholderBio = (name: string) =>
+  `Placeholder biography for ${name}. Replace this with a short introduction, teaching style and background.`
+const placeholderAchievements = ["Placeholder achievement", "Placeholder achievement"]
+
 export const instructors: Instructor[] = [
-  { id: "i1", name: "Ira Reyes", displayName: "Coach Ira", genres: ["Hip-hop", "Street styles"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i2", name: "Kyle Sepe", displayName: "Coach Kyle", genres: ["K-pop"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i3", name: "Theresse Isip", displayName: "Coach Theresse", genres: ["Heels"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i4", name: "Iron Sumulong", displayName: "Coach Iron", genres: ["Choreo"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i5", name: "Jerico Crisostomo", displayName: "Coach Jerico", genres: ["Hip-hop"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i6", name: "Aennon Tabungar", displayName: "Coach Aennon", genres: ["Hip-hop", "Street styles"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i7", name: "Lerna Montevirgen", displayName: "Coach Lerna", genres: ["K-pop", "Open floor"], bio: "Placeholder bio.", photoUrl: null },
-  { id: "i8", name: "PJ Santos", displayName: "Coach PJ", genres: ["K-pop", "Choreo"], bio: "Placeholder bio.", photoUrl: null },
+  { id: "i1", name: "Ira Reyes", displayName: "Coach Ira", genres: ["Hip-hop", "Street styles"], bio: placeholderBio("Coach Ira"), achievements: placeholderAchievements, social: { instagram: "@coachira" }, photoUrl: null },
+  { id: "i2", name: "Kyle Sepe", displayName: "Coach Kyle", genres: ["K-pop"], bio: placeholderBio("Coach Kyle"), achievements: placeholderAchievements, social: { instagram: "@coachkyle" }, photoUrl: null },
+  { id: "i3", name: "Theresse Isip", displayName: "Coach Theresse", genres: ["Heels"], bio: placeholderBio("Coach Theresse"), achievements: placeholderAchievements, social: { instagram: "@coachtheresse" }, photoUrl: null },
+  { id: "i4", name: "Iron Sumulong", displayName: "Coach Iron", genres: ["Choreo"], bio: placeholderBio("Coach Iron"), achievements: placeholderAchievements, social: { tiktok: "@coachiron" }, photoUrl: null },
+  { id: "i5", name: "Jerico Crisostomo", displayName: "Coach Jerico", genres: ["Hip-hop"], bio: placeholderBio("Coach Jerico"), achievements: placeholderAchievements, social: { instagram: "@coachjerico" }, photoUrl: null },
+  { id: "i6", name: "Aennon Tabungar", displayName: "Coach Aennon", genres: ["Hip-hop", "Street styles"], bio: placeholderBio("Coach Aennon"), achievements: placeholderAchievements, social: {}, photoUrl: null },
+  { id: "i7", name: "Lerna Montevirgen", displayName: "Coach Lerna", genres: ["K-pop", "Open floor"], bio: placeholderBio("Coach Lerna"), achievements: placeholderAchievements, social: { instagram: "@coachlerna" }, photoUrl: null },
+  { id: "i8", name: "PJ Santos", displayName: "Coach PJ", genres: ["K-pop", "Choreo"], bio: placeholderBio("Coach PJ"), achievements: placeholderAchievements, social: { youtube: "@coachpj" }, photoUrl: null },
 ]
 
 type Template = {
